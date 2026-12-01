@@ -1,0 +1,29 @@
+STROMÜBERSICHT 2026–2045 – IndexedDB-Version
+
+Enthaltene Dateien:
+- index.html
+- sw.js
+- manifest.webmanifest
+- icon-192.png
+- icon-512.png
+
+WICHTIG VOR DEM UPDATE:
+1. Auf dem Smartphone in der bisher installierten Stromübersicht „Daten exportieren“ wählen.
+2. Die JSON-Datei im Ordner Downloads sichern und nicht löschen.
+3. Erst danach die fünf Dateien dieses Pakets im bestehenden GitHub-Pages-Repository im Hauptordner ersetzen.
+
+NACH DEM UPDATE:
+1. Die Website/App öffnen und warten, bis „Dauerhafte lokale Speicherung über IndexedDB ist aktiv“ erscheint.
+2. „Importieren“ wählen und die zuvor selbst gespeicherte JSON-Datei auswählen.
+3. Prüfen, ob bekannte Monatswerte sichtbar sind.
+4. Ein Test: einen Wert ändern, App schließen, erneut öffnen und prüfen, ob der Wert erhalten blieb.
+5. Die JSON-Sicherung weiterhin aufbewahren.
+
+Technik:
+- Die Jahresdaten werden in einer IndexedDB-Datenbank im Browser gespeichert.
+- Beim ersten Start versucht die App, vorhandene Daten aus den alten localStorage-Schlüsseln zu übernehmen.
+- Der JSON-Import ersetzt nur die in der Sicherungsdatei enthaltenen Jahre; andere Jahre bleiben erhalten.
+- Wenn IndexedDB nicht verfügbar ist, wird ein LocalStorage-Ersatzspeicher verwendet und ein deutlicher Hinweis angezeigt.
+
+Wichtiger Hinweis:
+IndexedDB verhindert nicht, dass Daten durch Löschen der Website-/Browserdaten, Deinstallation oder Zurücksetzen des Geräts verloren gehen. Deshalb die JSON-Sicherung weiterhin regelmäßig extern aufbewahren.
